@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Control</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>☕ Café Control</h1>
+    <p>Organiza fácilmente tu cafetería</p>
+  </header>
+
+  <main>
+    <section class="registro">
+      <h2>Registrar Venta</h2>
+      <form id="ventaForm">
+        <label for="producto">Producto:</label>
+        <input type="text" id="producto" placeholder="Ej. Latte, Cappuccino" required>
+
+        <label for="precio">Precio (Bs):</label>
+        <input type="number" id="precio" placeholder="Ej. 15" required>
+
+        <label for="cantidad">Cantidad:</label>
+        <input type="number" id="cantidad" placeholder="Ej. 2" required>
+
+        <label for="metodo">Método de pago:</label>
+        <select id="metodo" required>
+          <option value="Efectivo">Efectivo</option>
+          <option value="QR">QR</option>
+          <option value="Tarjeta">Tarjeta</option>
+        </select>
+
+        <button type="submit">➕ Agregar Venta</button>
+      </form>
+    </section>
+
+    <section class="ventas">
+      <h2>Ventas Registradas</h2>
+      <table id="ventasTable">
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>Precio (Bs)</th>
+            <th>Cantidad</th>
+            <th>Total (Bs)</th>
+            <th>Método</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="resumen">
+        <p id="totalVentas">Total Ventas: 0 Bs</p>
+      </div>
+      <div class="exportar">
+        <label for="periodo">Exportar PDF:</label>
+        <select id="periodo">
+          <option value="dia">Por Día</option>
+          <option value="mes">Mensual</option>
+          <option value="trimestre">Trimestral</option>
+        </select>
+        <button id="descargarPDF">📄 Descargar</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>☕ Creado para modernizar cafeterías</p>
+  </footer>
+
+  <!-- Librerías para PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
